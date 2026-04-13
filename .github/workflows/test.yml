@@ -1,0 +1,25 @@
+name: Test Workflow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Run a simple test
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Print a message
+        run: echo "✅ GitHub Actions is working!"
+      
+      - name: Show current date
+        run: date
+      
+      - name: List files
+        run: ls -la
